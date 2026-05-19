@@ -96,8 +96,16 @@ impl TaskControlBlockInner {
         self.get_status() == TaskStatus::Zombie
     }
     pub fn alloc_fd(&mut self) -> usize {
-        todo!("Lab 6: implement alloc_fd")
+    for fd in 0..self.fd_table.len() {
+        if self.fd_table[fd].is_none() {
+            return fd;
+        }
     }
+
+    self.fd_table.push(None);
+
+    self.fd_table.len() - 1
+}
 }
 
 impl TaskControlBlock {
